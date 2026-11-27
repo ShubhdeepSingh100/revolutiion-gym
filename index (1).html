@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#D62839"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>Revolution Gym</title>
+<style>
+:root{--r:#D62839;--r2:#a8132a;--ink:#14171f;--mut:#6b7280;--bg:#f4f5f7;--c:#fff;--g:#14915b;--gb:#dcf4e8;--a:#a85f00;--ab:#fff0cf;--rb:#fde3e6;--line:#e8eaee;--sh:0 1px 2px #1118270d,0 6px 18px #1118270d;--cond:"Roboto Condensed","Arial Narrow",sans-serif-condensed,Impact,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.45 system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(96px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+header{background:linear-gradient(135deg,#e63946,var(--r2));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 52px;border-radius:0 0 30px 30px;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--r);display:grid;place-items:center;font:italic 900 30px var(--cond);box-shadow:0 4px 12px #0003}
+header b{font:italic 900 26px/1 var(--cond);text-transform:uppercase;display:block;letter-spacing:.5px}
+header span{font-size:12.5px;opacity:.88;display:block;margin-top:4px}
+main{padding:0 14px;max-width:640px;margin:-34px auto 0;position:relative}
+h2{font:800 23px/1.2 var(--cond)}
+h3{font:700 13px var(--cond);letter-spacing:.9px;text-transform:uppercase;color:var(--mut);margin:22px 4px 10px}
+.mut,small{color:var(--mut)}
+.card{background:var(--c);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.hero{background:linear-gradient(145deg,#1d222d,#0e1117);color:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 26px #14171f40;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(#d6283970,transparent 70%)}
+.hero small{color:#aab0bc}.hl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chg{font-size:11.5px;font-weight:600;background:#ffffff1c;padding:3px 10px;border-radius:99px;position:relative;z-index:1}
+.hero .big{font:900 48px/1.1 var(--cond);margin:6px 0 2px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:84px;margin-top:14px;position:relative;z-index:1}
+.bars div{flex:1;text-align:center;font-size:11px;color:#aab0bc}
+.bars i{display:block;background:linear-gradient(#ff5d6c,var(--r));border-radius:6px 6px 2px 2px;min-height:4px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.tile{background:var(--c);border-radius:18px;padding:14px;box-shadow:var(--sh);font-size:13px;color:var(--mut);font-weight:600}
+.tile b{font:900 34px/1 var(--cond);display:block;margin:10px 0 3px;color:var(--ink)}
+.tile i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.tile svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tile.g i{background:var(--gb);color:var(--g)}.tile.a i{background:var(--ab);color:var(--a)}.tile.r i{background:var(--rb);color:var(--r)}.tile.k i{background:#e9ebf0;color:var(--ink)}
+.li{display:flex;align-items:center;gap:12px;background:var(--c);border-radius:16px;padding:12px;margin-bottom:9px;box-shadow:var(--sh)}
+.li:active{transform:scale(.99)}
+.gr{flex:1;min-width:0}.gr b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:44px;height:44px;border-radius:15px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 16px var(--cond);flex:none}
+.pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.act{background:var(--gb);color:var(--g)}.soon{background:var(--ab);color:var(--a)}.exp{background:var(--rb);color:var(--r)}
+input,select,textarea{width:100%;font:inherit;padding:13px;border:1.5px solid var(--line);border-radius:13px;background:#fafbfc;margin:5px 0 13px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--r);background:#fff;box-shadow:0 0 0 4px #d6283922}
+label{font-size:12.5px;font-weight:700;color:var(--mut)}
+button{font:700 15px inherit;font-family:inherit;border:0;border-radius:14px;padding:14px;background:linear-gradient(135deg,#e63946,var(--r));color:#fff;box-shadow:0 4px 12px #d628392e}
+button:active{transform:scale(.98)}
+button.s{background:#eceef2;color:var(--ink);box-shadow:none}button.w{background:linear-gradient(135deg,#25c866,#16a050);box-shadow:0 4px 12px #16a05030}button.d{background:var(--rb);color:var(--r);box-shadow:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.chips{display:flex;gap:8px;overflow-x:auto}
+.chips button{padding:8px 15px;background:#eceef2;color:var(--ink);white-space:nowrap;border-radius:99px;box-shadow:none;font-size:13.5px}
+.chips button.on{background:var(--ink);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(10px);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #1118270f;border-radius:22px 22px 0 0;z-index:3}
+nav a{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:#8b919c;padding:6px;position:relative}
+nav a.on{color:var(--r)}nav a.on:before{content:"";position:absolute;top:-8px;left:32%;right:32%;height:3px;border-radius:0 0 4px 4px;background:var(--r)}
+nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav em{position:absolute;top:0;left:55%;background:var(--r);color:#fff;font-size:10px;font-style:normal;border-radius:99px;padding:1px 6px}
+.fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:19px;font-size:32px;padding:0;box-shadow:0 8px 20px #d6283960;z-index:2}
+.ov{position:fixed;inset:0;background:#0a0d1470;display:none;align-items:flex-end;z-index:5}.ov.on{display:flex}
+.sh{background:#fff;width:100%;max-width:640px;margin:auto;border-radius:26px 26px 0 0;padding:26px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s;position:relative}
+.sh:before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:#d5d8de}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.box{border-radius:14px;padding:13px;margin:12px 0;font-weight:700}
+.ban{background:var(--ab);color:var(--a);border-radius:16px;padding:13px 14px;margin-bottom:12px;font-weight:600;box-shadow:var(--sh)}
+.empty{text-align:center;color:var(--mut);padding:34px 10px;background:var(--c);border-radius:18px;box-shadow:var(--sh)}
+#toast{position:fixed;left:50%;bottom:160px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;display:none;z-index:9;font-weight:600;box-shadow:var(--sh)}
+.lock{position:fixed;inset:0;background:linear-gradient(135deg,#e63946,var(--r2));color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:20}
+.lock h1{font:italic 900 42px var(--cond);text-transform:uppercase}.lock input{width:180px;text-align:center;font-size:26px;letter-spacing:8px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.sh{animation:none}}
+</style></head><body>
+<div id="app"></div><div id="sheet" class="ov" onclick="if(event.target==this)closeSheet()"><div class="sh" id="shb"></div></div><div id="lock" class="lock"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),K='revgym1';
+let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+db=db||{m:[],p:[],a:{},s:{remind:7,pin:'',gym:'Revolution',owner:''}};
+let tab='home',q='',flt='all',ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;render()});const pf=(s,a)=>{const v=(db.s.fee||{})[$('#'+s).value];if(v)$('#'+a).value=v};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('Storage full. Take a backup')}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date()),D=s=>new Date(s+'T00:00');
+const addM=(s,n)=>{const d=D(s),x=d.getDate();d.setMonth(d.getMonth()+n);if(d.getDate()!==x)d.setDate(0);return iso(d)};
+const diff=(a,b)=>Math.round((D(a)-D(b))/864e5);
+const fd=s=>D(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const left=m=>diff(m.exp,today()),st=m=>{const l=left(m);return l<0?'exp':l<=db.s.remind?'soon':'act'};
+const stTxt=m=>{const l=left(m);return l<0?`Expired ${-l}d ago`:l==0?'Expires today':`${l} day${l>1?'s':''} left`};
+const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const PL={1:'1 Month',2:'2 Months',3:'3 Months',6:'6 Months',12:'12 Months'},mem=id=>db.m.find(m=>m.id==id);
+const opts=(sel)=>Object.entries(PL).map(([k,v])=>`<option value="${k}" ${k==sel?'selected':''}>${v}</option>`).join('');
+const modes=`<option>Cash</option><option>UPI</option><option>Card</option>`;
+function forgot(){if(confirm('Forgot PIN? This will ERASE all data on this phone. You can then restore from your Excel backup. Continue?')){localStorage.removeItem(K);location.reload()}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2200)}
+function sheet(h){$('#shb').innerHTML=h;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on')}
+function wa(ph,t){window.open('https://wa.me/91'+ph+'?text='+encodeURIComponent(t),'_blank')}
+const alertList=()=>db.m.filter(m=>st(m)!='act').sort((a,b)=>left(a)-left(b));
+const monthSum=k=>db.p.filter(p=>p.date.startsWith(k)).reduce((s,p)=>s+p.amt,0);
+const ic={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',members:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/>',alerts:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+
+function home(){
+ const A=db.m.filter(m=>st(m)=='act').length,S=db.m.filter(m=>st(m)=='soon').length,E=db.m.filter(m=>st(m)=='exp').length,ci=(db.a[today()]||[]).length;
+ const n=new Date(),ms=[];for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);ms.push([d.toLocaleDateString('en-IN',{month:'short'}),monthSum(d.getFullYear()+'-'+pad(d.getMonth()+1))])}
+ const mx=Math.max(1,...ms.map(x=>x[1])),al=alertList().slice(0,3),cu=ms[5][1],pv=ms[4][1],ch=pv?`${cu>=pv?'Up':'Down'} ${Math.abs(Math.round((cu-pv)/pv*100))}% from last month`:'This month',td=db.p.filter(p=>p.date==today()).reduce((a,p)=>a+p.amt,0);
+ const old=db.m.length&&(!db.s.lastBackup||diff(today(),db.s.lastBackup)>7);
+ return `${ip?'<div class="ban" onclick="ip.prompt();ip=null;render()">Install this app on your phone for offline use. Tap here.</div>':''}${old?`<div class="ban" onclick="tab='more';render()">Backup due. Save an Excel backup so fee records are never lost.</div>`:''}
+ <div class="hero"><div class="hl"><small>Collected this month</small><span class="chg">${ch}</span></div><div class="big">${inr(monthSum(today().slice(0,7)))}</div><small>Received today: ${inr(td)}</small><div class="bars">${ms.map(x=>`<div><i style="height:${Math.round(x[1]/mx*50)}px"></i>${x[0]}</div>`).join('')}</div></div>
+ <div class="grid">${[['g','act',A,'Active members','<path d="M5 12l5 5 9-10"/>'],['a','soon',S,'Expiring in '+db.s.remind+' days','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['r','exp',E,'Expired','<path d="M6 6l12 12M18 6L6 18"/>'],['k','in',ci,'Checked in today','<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>']].map(x=>`<div class="tile ${x[0]}" onclick="go('${x[1]}')"><i><svg viewBox="0 0 24 24">${x[4]}</svg></i><b>${x[2]}</b>${x[3]}</div>`).join('')}</div>
+ <h3>Needs a reminder</h3>${al.length?al.map(li).join(''):'<div class="empty">All memberships are up to date.</div>'}`}
+const go=f=>{tab='members';flt=f;q='';render()};
+const li=m=>`<div class="li" onclick="detail('${m.id}')"><div class="av ${st(m)}">${esc(ini(m.name))}</div><div class="gr"><b>${esc(m.name)}</b><small>${PL[m.mo]||''} ${m.mo?'plan':''} ending ${fd(m.exp)}</small></div><span class="pill ${st(m)}">${stTxt(m)}</span></div>`;
+function members(){
+ const ci=db.a[today()]||[];
+ let l=db.m.filter(m=>(flt=='all'||(flt=='in'?ci.includes(m.id):st(m)==flt))&&(m.name.toLowerCase().includes(q.toLowerCase())||m.ph.includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+ const ch=[['all','All'],['act','Active'],['soon','Expiring'],['exp','Expired'],['in','In today']];
+ return `<div class="card"><input placeholder="Search name or phone" value="${esc(q)}" oninput="q=this.value;list()" style="margin:0 0 10px"><div class="chips">${ch.map(c=>`<button class="${flt==c[0]?'on':''}" onclick="flt='${c[0]}';render()">${c[1]}</button>`).join('')}</div></div><div id="ml">${ml(l)}</div>`}
+const ml=l=>l.length?l.map(li).join(''):`<div class="empty">${db.m.length?'No members match.':'No members yet. Tap + to add your first member.'}</div>`;
+function list(){const ci=db.a[today()]||[];$('#ml').innerHTML=ml(db.m.filter(m=>(flt=='all'||(flt=='in'?ci.includes(m.id):st(m)==flt))&&(m.name.toLowerCase().includes(q.toLowerCase())||m.ph.includes(q))).sort((a,b)=>a.name.localeCompare(b.name)))}
+function alerts(){const l=alertList();return `<div class="card"><h2>Fee alerts</h2><p class="mut">Members expiring within ${db.s.remind} days or already expired.</p></div>${l.length?l.map(m=>`<div class="li"><div class="gr" onclick="detail('${m.id}')"><b>${esc(m.name)}</b><small>${stTxt(m)} (${fd(m.exp)})</small></div><button class="w" onclick="remind('${m.id}')">WhatsApp</button></div>`).join(''):'<div class="empty">Nothing due. Great work.</div>'}`}
+function remind(id){const m=mem(id),l=left(m);wa(m.ph,`Hi ${m.name}, this is ${db.s.gym} gym. Your membership ${l<0?'expired on':'expires on'} ${fd(m.exp)}. Please renew to keep training with us. Thank you!`)}
+function more(){const s=db.s,t=db.p.filter(p=>p.date==today());return `<div class="card"><h2 style="margin-bottom:12px">Settings</h2><div><label>Gym name</label><input value="${esc(s.gym)}" onchange="db.s.gym=this.value||'Revolution';save();render()"><label>Alert before expiry (days)</label><input type="number" min="1" max="30" value="${s.remind}" onchange="db.s.remind=Math.max(1,+this.value||7);save();render()"><label>App PIN (4 digits, leave empty to turn off)</label><input type="tel" name="gympin" autocomplete="off" inputmode="numeric" maxlength="4" style="-webkit-text-security:disc" value="${esc(s.pin)}" onchange="const v=this.value.replace(/\D/g,'');if(v&&v.length!=4){this.value=db.s.pin;return toast('PIN must be exactly 4 digits')}db.s.pin=v;save();toast(v?'PIN saved. Remember it!':'PIN turned off')"></div></div>
+ <h3>Today's collection: ${inr(t.reduce((a,p)=>a+p.amt,0))}</h3>${t.map(p=>`<div class="li"><div class="gr"><b>${esc(mem(p.mid)?.name||'Deleted member')}</b><small>${p.mode}</small></div><b>${inr(p.amt)}</b></div>`).join('')||'<p class="mut">No payments today.</p>'}
+ <h3>Data and alerts</h3>${ip?'<button style="width:100%;margin-bottom:10px" onclick="ip.prompt();ip=null;render()">Install app on this phone</button>':''}<div class="row"><button onclick="exportB()">Save Excel backup</button><button class="s" onclick="$('#imp').click()">Restore from Excel</button></div><input type="file" id="imp" accept=".xlsx,.json" hidden onchange="importB(event)"><button class="s" style="width:100%" onclick="askNotif()">Turn on phone notifications</button><p class="mut" style="margin-top:8px">${s.lastBackup?'Last backup: '+fd(s.lastBackup):'No backup taken yet.'} All data stays on this phone.</p>`}
+function render(){
+ const v={home,members,alerts,more}[tab](),n=alertList().length,nv=[['home','Home'],['members','Members'],['alerts','Alerts'],['more','More']];
+ $('#app').innerHTML=`<header><div class="logo">${esc(db.s.gym[0]||'R')}</div><div><b>${esc(db.s.gym)}</b><span>${(x=>x<12?'Good morning':x<17?'Good afternoon':'Good evening')(new Date().getHours())}, ${fd(today())}</span></div></header><main>${v}</main>${tab=='home'||tab=='members'?'<button class="fab" onclick="memberForm()" aria-label="Add member">+</button>':''}<nav>${nv.map(x=>`<a class="${tab==x[0]?'on':''}" onclick="tab='${x[0]}';render();scrollTo(0,0)"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg>${x[1]}${x[0]=='alerts'&&n?`<em>${n}</em>`:''}</a>`).join('')}</nav>`}
+function memberForm(id){const m=id?mem(id):null;sheet(`<h2>${m?'Edit member':'New member'}</h2><div style="margin-top:12px"><label>Full name</label><input id="fn" value="${esc(m?.name)}"><label>Phone (10 digits)</label><input id="fp" type="tel" inputmode="numeric" value="${esc(m?.ph)}"><label>Notes (optional)</label><input id="fnote" value="${esc(m?.note)}">${m?`<label>Membership ends on</label><input id="fe" type="date" value="${m.exp}">`:`<label>Joining date</label><input id="fj" type="date" value="${today()}"><label>Plan</label><select id="fpl" onchange="pf('fpl','fa')">${opts(1)}</select><label>Fee received (₹). Last fee for this plan is filled in, change if needed</label><input id="fa" type="number" inputmode="numeric" placeholder="Enter amount"><label>Paid by</label><select id="fmode">${modes}</select>`}</div><button style="width:100%" onclick="saveMember('${id||''}')">Save member</button>`);if(!m)pf('fpl','fa')}
+function saveMember(id){const name=$('#fn').value.trim(),ph=$('#fp').value.replace(/\D/g,'').slice(-10);
+ if(!name)return toast('Enter the member name');if(ph.length!=10)return toast('Enter a 10-digit phone number');
+ if(id){Object.assign(mem(id),{name,ph,note:$('#fnote').value,exp:$('#fe').value||mem(id).exp})}
+ else{const j=$('#fj').value||today(),mo=+$('#fpl').value,a=+$('#fa').value||0,m={id:uid(),name,ph,note:$('#fnote').value,join:j,mo,exp:addM(j,mo)};db.m.push(m);if(a>0)(db.s.fee=db.s.fee||{})[mo]=a,db.p.push({id:uid(),mid:m.id,amt:a,months:mo,mode:$('#fmode').value,date:j,to:m.exp})}
+ save();closeSheet();render();toast('Member saved')}
+function detail(id){const m=mem(id),ps=db.p.filter(p=>p.mid==id).sort((a,b)=>b.date.localeCompare(a.date)),inn=(db.a[today()]||[]).includes(id);
+ sheet(`<h2>${esc(m.name)}</h2><small>${m.ph}, joined ${fd(m.join)}</small>${m.note?`<p>${esc(m.note)}</p>`:''}<div class="box ${st(m)}">${stTxt(m)}. Valid till ${fd(m.exp)}</div>
+ <div class="row"><button onclick="renewForm('${id}')">Receive fee</button><button class="s" onclick="checkin('${id}')">${inn?'Undo check-in':'Check in today'}</button><a href="tel:${m.ph}" style="text-decoration:none"><button class="s" style="width:100%">Call</button></a><button class="w" onclick="remind('${id}')">WhatsApp</button><button class="s" onclick="memberForm('${id}')">Edit</button><button class="d" onclick="del('${id}')">Delete</button></div>
+ <h3>Fee history</h3>${ps.map(p=>`<div class="li"><div class="gr"><b>${inr(p.amt)} by ${p.mode}</b><small>${fd(p.date)}, ${PL[p.months]||p.months+' months'}</small></div><button class="s" onclick="receipt('${p.id}')">Receipt</button></div>`).join('')||'<p class="mut">No fees recorded.</p>'}`)}
+function renewForm(id){const m=mem(id);sheet(`<h2>Receive fee</h2><p class="mut">${esc(m.name)}</p><div style="margin-top:12px"><label>Plan</label><select id="rm" onchange="pf('rm','ra')">${opts(m.mo||1)}</select><label>Amount received (₹)</label><input id="ra" type="number" inputmode="numeric" placeholder="Enter amount"><label>Paid by</label><select id="rmode">${modes}</select><label>Date</label><input id="rd" type="date" value="${today()}"></div><button style="width:100%" onclick="renew('${id}')">Save payment</button>`);pf('rm','ra')}
+function renew(id){const m=mem(id),mo=+$('#rm').value,a=+$('#ra').value,d=$('#rd').value||today();if(!(a>0))return toast('Enter the fee received');
+ m.exp=addM(left(m)>=0?m.exp:d,mo);m.mo=mo;(db.s.fee=db.s.fee||{})[mo]=a;const p={id:uid(),mid:id,amt:a,months:mo,mode:$('#rmode').value,date:d,to:m.exp};db.p.push(p);save();render();toast('Payment saved');
+ sheet(`<h2>Payment saved</h2><div class="box act">${inr(a)} received. Valid till ${fd(m.exp)}</div><div class="row"><button class="w" onclick="receipt('${p.id}')">Send receipt</button><button class="s" onclick="closeSheet()">Done</button></div>`)}
+function receipt(pid){const p=db.p.find(x=>x.id==pid),m=mem(p.mid);wa(m.ph,`${db.s.gym} gym receipt\nName: ${m.name}\nAmount: ${inr(p.amt)} (${p.mode})\nDate: ${fd(p.date)}\nPlan: ${PL[p.months]||p.months+' months'}\nValid till: ${fd(p.to)}\nThank you!`)}
+function checkin(id){const t=today(),a=db.a[t]||(db.a[t]=[]),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();closeSheet();render();toast(i<0?'Checked in':'Check-in removed')}
+function del(id){if(!confirm('Delete this member and all fee records?'))return;db.m=db.m.filter(m=>m.id!=id);db.p=db.p.filter(p=>p.mid!=id);for(const k in db.a)db.a[k]=db.a[k].filter(x=>x!=id);save();closeSheet();render()}
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=-1;for(const b of u)c=crcT[(c^b)&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[],ks=Object.keys(files);let off=0;
+ for(const n of ks){const nb=enc.encode(n),d=enc.encode(files[n]),c=crc(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x5821,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,d);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x5821,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+  cd.push(new Uint8Array(e.buffer),nb);off+=30+nb.length+d.length}
+ const cs=cd.reduce((a,x)=>a+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,ks.length,true);z.setUint16(10,ks.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const X=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const sheetX=rows=>`${H}<worksheet ${NS}><cols>${rows[0].map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${i==1?26:16}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,y)=>`<row r="${y+1}">${r.map((v,i)=>{const ref=String.fromCharCode(65+i)+(y+1);return typeof v=='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${y?'':' s="1"'}><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`;
+function buildXlsx(sh){const n=Object.keys(sh),f={};
+ f['[Content_Types].xml']=`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${n.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;
+ f['_rels/.rels']=`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+ f['xl/workbook.xml']=`${H}<workbook ${NS} xmlns:r="${RT}"><sheets>${n.map((s,i)=>`<sheet name="${s}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`;
+ f['xl/_rels/workbook.xml.rels']=`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${n.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RT}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${n.length+1}" Type="${RT}/styles" Target="styles.xml"/></Relationships>`;
+ f['xl/styles.xml']=`${H}<styleSheet ${NS}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ n.forEach((s,i)=>f[`xl/worksheets/sheet${i+1}.xml`]=sheetX(sh[s]));return zip(f)}
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf),dec=new TextDecoder(),out={};let e=u.length-22;while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw 0;
+ const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);
+ for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl)),ls=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
+  let d=u.subarray(ls,ls+cs);if(m==8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  out[name]=dec.decode(d);p+=46+nl+xl+cl}return out}
+const UX=s=>s.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+const tx=s=>UX([...s.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(m=>m[1]).join(''));
+function readSheet(x,ss){const rows=[];for(const r of x.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){const a=[];for(const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){const at=c[1],ci=at.match(/\br="([A-Z]+)/)[1].charCodeAt(0)-65,t=(at.match(/\bt="(\w+)"/)||[])[1],b=c[2]||'',v=(b.match(/<v>([\s\S]*?)<\/v>/)||[])[1];
+  a[ci]=t=='s'?ss[+v]:t=='inlineStr'?tx(b):t=='str'?UX(v||''):v==null?'':v}rows.push(a)}return rows.slice(1)}
+const dt=v=>{v=String(v??'');return /^\d{4}-\d\d-\d\d/.test(v)?v.slice(0,10):/^\d{5}$/.test(v)?new Date((+v-25569)*864e5).toISOString().slice(0,10):v};
+async function fromXlsx(buf){const z=await unzip(buf),ss=z['xl/sharedStrings.xml']?[...z['xl/sharedStrings.xml'].matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m=>tx(m[1])):[],sh=i=>readSheet(z[`xl/worksheets/sheet${i}.xml`],ss);
+ const old=!!z['xl/worksheets/sheet4.xml'],M=sh(1),P=sh(2),A=old?sh(3):[],S=sh(old?4:3),s={};S.forEach(r=>{if(r[0])s[r[0]]=r[1]});
+ const d={m:M.filter(r=>r[0]).map(r=>({id:String(r[0]),name:String(r[1]||''),ph:String(r[2]||'').replace(/\D/g,'').slice(-10),mo:+r[3]||0,join:dt(r[4]),exp:dt(r[5]),note:String(r[6]||'')})),p:P.filter(r=>r[0]).map(r=>({id:String(r[0]),mid:String(r[1]),amt:+r[3]||0,mode:String(r[4]||'Cash'),date:dt(r[5]),months:+r[6]||1,to:dt(r[7])})),a:{},s:{gym:s.gym||'Revolution',owner:s.owner||'',remind:+s.remind||7,lastBackup:s.lastBackup||''}};
+ A.forEach(r=>{if(r[0]&&r[1])(d.a[dt(r[0])]=d.a[dt(r[0])]||[]).push(String(r[1]))});if(!d.m.every(m=>m.name&&m.exp))throw 0;return d}
+
+function exportB(){const s=db.s,S=m=>st(m)=='exp'?'Expired':st(m)=='soon'?'Expiring soon':'Active',nm=id=>mem(id)?.name||'Deleted member',at=[];
+ for(const d in db.a)db.a[d].forEach(i=>at.push([d,i,nm(i)]));
+ const b=buildXlsx({Members:[['ID','Name','Phone','Plan months','Joined','Valid till','Notes','Status','Days left'],...db.m.map(m=>[m.id,m.name,m.ph,m.mo||0,m.join,m.exp,m.note||'',S(m),left(m)])],Payments:[['ID','Member ID','Member','Amount','Mode','Date','Plan months','Valid till'],...db.p.map(p=>[p.id,p.mid,nm(p.mid),p.amt,p.mode,p.date,p.months,p.to])],Attendance:[['Date','Member ID','Member'],...at],Settings:[['Key','Value'],['gym',s.gym],['owner',s.owner||''],['remind',s.remind],['lastBackup',today()]]});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Revolution-backup-'+today()+'.xlsx';document.body.appendChild(a);a.click();a.remove();db.s.lastBackup=today();save();render();toast('Excel backup saved to Downloads')}
+async function importB(e){const inp=e.target,f=inp.files[0];if(!f)return;try{const buf=await f.arrayBuffer(),d=/\.json$/i.test(f.name)?JSON.parse(new TextDecoder().decode(buf)):await fromXlsx(buf);if(!d.m||!d.p)throw 0;if(confirm('Replace all current data with this backup?')){d.a=d.a||{};d.s={...db.s,...d.s,pin:db.s.pin};db=d;save();render();toast('Backup restored')}}catch(x){toast('This is not a valid backup file')}inp.value=''}
+function askNotif(){if(!('Notification' in window))return toast('Notifications not supported here');Notification.requestPermission().then(p=>{toast(p=='granted'?'Notifications on':'Permission denied');notify()})}
+function notify(){const n=alertList().length;if(!n||!('Notification' in window)||Notification.permission!='granted'||localStorage.getItem('rn')==today())return;localStorage.setItem('rn',today());const t=`${n} member${n>1?'s have':' has'} fees due or expired`;
+ navigator.serviceWorker?.ready.then(r=>r.showNotification(db.s.gym,{body:t,icon:'icon-192.png'})).catch(()=>new Notification(db.s.gym,{body:t}))}
+if(db.s.pin){$('#lock').innerHTML=`<h1>${esc(db.s.gym)}</h1><input id="lp" type="tel" autocomplete="off" inputmode="numeric" maxlength="4" style="-webkit-text-security:disc" placeholder="PIN" oninput="if(this.value==db.s.pin)$('#lock').style.display='none'"><button class="s" onclick="forgot()">Forgot PIN?</button>`;$('#lock').style.display='flex'}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();notify();document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();notify()}});
+</script></body></html>
