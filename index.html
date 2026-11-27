@@ -77,7 +77,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const left=m=>diff(m.exp,today()),st=m=>{const l=left(m);return l<0?'exp':l<=db.s.remind?'soon':'act'};
 const stTxt=m=>{const l=left(m);return l<0?`Expired ${-l}d ago`:l==0?'Expires today':`${l} day${l>1?'s':''} left`};
 const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const PL={1:'1 Month',3:'3 Months',6:'6 Months',12:'12 Months'},mem=id=>db.m.find(m=>m.id==id);
+const PL={1:'1 Month',2:'2 Months',3:'3 Months',6:'6 Months',12:'12 Months'},mem=id=>db.m.find(m=>m.id==id);
 const opts=(sel)=>Object.entries(PL).map(([k,v])=>`<option value="${k}" ${k==sel?'selected':''}>${v}</option>`).join('');
 const modes=`<option>Cash</option><option>UPI</option><option>Card</option>`;
 function forgot(){if(confirm('Forgot PIN? This will ERASE all data on this phone. You can then restore from your Excel backup. Continue?')){localStorage.removeItem(K);location.reload()}}
@@ -171,7 +171,7 @@ function exportB(){const s=db.s,S=m=>st(m)=='exp'?'Expired':st(m)=='soon'?'Expir
  for(const d in db.a)db.a[d].forEach(i=>at.push([d,i,nm(i)]));
  const b=buildXlsx({Members:[['ID','Name','Phone','Plan months','Joined','Valid till','Notes','Status','Days left'],...db.m.map(m=>[m.id,m.name,m.ph,m.mo||0,m.join,m.exp,m.note||'',S(m),left(m)])],Payments:[['ID','Member ID','Member','Amount','Mode','Date','Plan months','Valid till'],...db.p.map(p=>[p.id,p.mid,nm(p.mid),p.amt,p.mode,p.date,p.months,p.to])],Attendance:[['Date','Member ID','Member'],...at],Settings:[['Key','Value'],['gym',s.gym],['owner',s.owner||''],['remind',s.remind],['lastBackup',today()]]});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Revolution-backup-'+today()+'.xlsx';document.body.appendChild(a);a.click();a.remove();db.s.lastBackup=today();save();render();toast('Excel backup saved to Downloads')}
-async function importB(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.m||!d.p)throw 0;if(confirm('Replace all current data with this backup?')){db=d;save();render();toast('Backup restored')}}catch(x){toast('This is not a valid backup file')}};r.readAsText(f)}
+async function importB(e){const inp=e.target,f=inp.files[0];if(!f)return;try{const buf=await f.arrayBuffer(),d=/\.json$/i.test(f.name)?JSON.parse(new TextDecoder().decode(buf)):await fromXlsx(buf);if(!d.m||!d.p)throw 0;if(confirm('Replace all current data with this backup?')){d.a=d.a||{};d.s={...db.s,...d.s,pin:db.s.pin};db=d;save();render();toast('Backup restored')}}catch(x){toast('This is not a valid backup file')}inp.value=''}
 function askNotif(){if(!('Notification' in window))return toast('Notifications not supported here');Notification.requestPermission().then(p=>{toast(p=='granted'?'Notifications on':'Permission denied');notify()})}
 function notify(){const n=alertList().length;if(!n||!('Notification' in window)||Notification.permission!='granted'||localStorage.getItem('rn')==today())return;localStorage.setItem('rn',today());const t=`${n} member${n>1?'s have':' has'} fees due or expired`;
  navigator.serviceWorker?.ready.then(r=>r.showNotification(db.s.gym,{body:t,icon:'icon-192.png'})).catch(()=>new Notification(db.s.gym,{body:t}))}
